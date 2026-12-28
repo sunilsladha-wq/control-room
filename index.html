@@ -3,8 +3,8 @@
 <style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0c1512;color:#e8f0ea;font:16px system-ui,sans-serif}#b{width:220px;height:4px;background:#22322b;margin-top:14px}#f{height:4px;width:0;background:#7ed957}</style></head>
 <body><div><div id="t">Loading control room…</div><div id="b"><div id="f"></div></div></div>
 <script>
-(async()=>{const T=27821532,N=5;let got=0;
-try{const ps=await Promise.all([...Array(N).keys()].map(async i=>{const r=await fetch('v4-'+i+'.bin');if(!r.ok)throw 0;const rd=r.body.getReader(),c=[];for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);got+=value.length;document.getElementById('f').style.width=Math.min(100,got/T*100)+'%'}return new Blob(c)}));
+(async()=>{const T=27822091,N=5;let got=0;
+try{const ps=await Promise.all([...Array(N).keys()].map(async i=>{const r=await fetch('v5-'+i+'.bin');if(!r.ok)throw 0;const rd=r.body.getReader(),c=[];for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);got+=value.length;document.getElementById('f').style.width=Math.min(100,got/T*100)+'%'}return new Blob(c)}));
 const h=await new Response(new Blob(ps).stream().pipeThrough(new DecompressionStream('gzip'))).text();document.open();document.write(h);document.close()}
 catch(e){document.getElementById('t').textContent='Could not load. Please refresh the page.'}})()
 </script></body></html>
